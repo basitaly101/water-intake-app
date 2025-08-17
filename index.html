@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Water Intake Counter</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Water Intake Counter</h1>
+        <p>“Track your daily water intake, stay healthy and energized.”</p>
+      </header>
+
+      <div class="app-container">
+        <div class="water-display">
+          <div class="glass-container">
+            <div class="water-glass">
+              <div class="water-fill" id="waterFill"></div>
+              <div class="glass-reflections">
+                <div class="reflection"></div>
+                <div class="reflection"></div>
+              </div>
+              <div class="bubbles" id="bubblesContainer"></div>
+            </div>
+          </div>
+          <div class="water-stats">
+            <h2 id="waterAmount">0.0</h2>
+            <p>“Today’s water intake”</p>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="goal-display">
+            <h3>Daily Hydration Goal</h3>
+            <div class="goal-progress">
+              <div class="goal-progress-fill" id="progressFill"></div>
+            </div>
+            <p><span id="currentGoal">0.0</span>L / <span>4.0</span>L</p>
+
+            <div class="intake-buttons">
+              <button class="btn btn-primary" id="addBtn">
+                <i class="fas fa-plus"></i>Add 250ml
+              </button>
+              <button class="btn btn-warning" id="minusBtn">
+                <i class="fas fa-minus"></i>Remove 250ml
+              </button>
+              <button class="btn btn-lg" id="resetBtn">
+                <i class="fas fa-rotate"></i>Reset
+              </button>
+            </div>
+          </div>
+
+          <div class="history">
+            <h3>Today's Intake History</h3>
+            <div class="history-items" id="historyItems">
+              <div class="history-item">
+                <span>Welcome to AquaTrack!</span>
+                <span>0.0L</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
