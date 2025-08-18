@@ -1,8 +1,10 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Pacifico&display=swap');
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Poppins", sans-serif;
+   font-family: "Inter", sans-serif;
+
 }
 
 body {
@@ -12,7 +14,28 @@ body {
   justify-content: center;
   align-items: center;
   padding: 20px;
-  overflow: hidden;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 200, 255, 0.5);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 200, 255, 0.7);
 }
 
 .container {
@@ -31,20 +54,25 @@ header {
 }
 
 header h1 {
-  font-size: 2.8rem;
-  font-weight: 700;
+  font-family: "Pacifico", cursive;
+  font-style: italic;
+  font-size: 60px;
+  font-weight: normal;
   margin-bottom: 10px;
   background: linear-gradient(to right, #ffffff, #a0d1ff);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-header p {
+ header p {
   font-size: 1.2rem;
   opacity: 0.9;
   max-width: 600px;
   margin: 0 auto;
+  font-weight: 300;   /* lighter look */
+  letter-spacing: 0.5px; /* thoda breathing space */
 }
+
 
 .app-container {
   display: flex;
@@ -270,6 +298,25 @@ header p {
   padding-right: 10px;
 }
 
+/* Custom scrollbar for history */
+.history-items::-webkit-scrollbar {
+  width: 8px;
+}
+
+.history-items::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+}
+
+.history-items::-webkit-scrollbar-thumb {
+  background: rgba(100, 200, 255, 0.4);
+  border-radius: 4px;
+}
+
+.history-items::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 200, 255, 0.6);
+}
+
 .history-item {
   background: rgba(255, 255, 255, 0.1);
   padding: 12px 20px;
@@ -347,24 +394,189 @@ header p {
   left: 20px;
 }
 
-@media (max-width: 768px) {
+/* Ultra-wide screen support */
+@media (min-width: 2000px) {
+  .container {
+    max-width: 1800px;
+  }
+  
+  .app-container {
+    gap: 50px;
+  }
+  
+  .water-display {
+    min-width: 500px;
+    padding: 40px;
+  }
+  
+  .water-glass {
+    width: 300px;
+    height: 450px;
+  }
+  
+  .water-stats h2 {
+    font-size: 4.5rem;
+  }
+  
+  .controls {
+    min-width: 500px;
+  }
+  
+  .intake-buttons {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  
+  .btn {
+    padding: 25px 15px;
+    font-size: 1.3rem;
+  }
+  
+  .btn i {
+    font-size: 2rem;
+  }
+  
+  .history-items {
+    max-height: 300px;
+  }
+  
+  .goal-display {
+    padding: 35px;
+  }
+  
+  .goal-display h3 {
+    font-size: 1.8rem;
+  }
+  
+  .goal-progress {
+    height: 25px;
+  }
+  
+  .history h3 {
+    font-size: 1.8rem;
+  }
+  
+  header h1 {
+    font-size: 3.5rem;
+  }
+  
+  header p {
+    font-size: 1.5rem;
+  }
+}
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  header h1 {
+    font-size: 48px;
+  }
+  
+  .water-stats h2 {
+    font-size: 3rem;
+  }
+  
+  .intake-buttons {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 992px) {
   .app-container {
     flex-direction: column;
   }
-
+  
   header h1 {
-    font-size: 2.2rem;
+    font-size: 42px;
   }
-
+  
   .water-stats h2 {
     font-size: 2.8rem;
   }
+  
+   .intake-buttons {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
 
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 36px;
+  }
+  
+  .water-stats h2 {
+    font-size: 2.5rem;
+  }
+  
   .intake-buttons {
     grid-template-columns: repeat(2, 1fr);
   }
-
+  
   .btn-lg {
     grid-column: span 2;
+  }
+}
+
+@media (max-width: 576px) {
+  header h1 {
+    font-size: 32px;
+  }
+  
+  header p {
+    font-size: 1rem;
+  }
+  
+  .water-stats h2 {
+    font-size: 2.2rem;
+  }
+  
+  .water-stats p {
+    font-size: 1rem;
+  }
+  
+  .goal-display h3, .history h3 {
+    font-size: 1.2rem;
+  }
+  
+  .goal-display p {
+    font-size: 1rem;
+  }
+  
+  .btn {
+    padding: 15px 8px;
+    font-size: 1rem;
+  }
+  
+  .btn i {
+    font-size: 1.3rem;
+  }
+  
+  .intake-buttons {
+    grid-template-columns: 1fr;
+  }
+  
+  .btn-lg {
+    grid-column: span 1;
+  }
+  
+  .water-glass {
+    width: 160px;
+    height: 260px;
+  }
+}
+
+@media (max-width: 400px) {
+  header h1 {
+    font-size: 28px;
+  }
+  
+  .water-stats h2 {
+    font-size: 2rem;
+  }
+  
+  .water-display, .goal-display, .history {
+    padding: 20px;
+  }
+  
+  .glass-container {
+    height: 300px;
   }
 }
